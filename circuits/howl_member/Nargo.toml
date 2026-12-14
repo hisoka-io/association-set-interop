@@ -1,0 +1,9 @@
+[package]
+name = "howl_member"
+type = "bin"
+authors = [""]
+compiler_version = ">=1.0.0"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+asf = { path = "../asf" }

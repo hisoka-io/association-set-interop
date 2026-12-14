@@ -1,0 +1,12 @@
+{
+  "name": "association-set-interop-js",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "dependencies": {
+    "@zk-kit/lean-imt": "2.2.4",
+    "@zkpassport/poseidon2": "0.6.2",
+    "poseidon-lite": "0.3.0",
+    "viem": "2.22.14"
+  }
+}

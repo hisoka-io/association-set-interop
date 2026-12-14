@@ -1,0 +1,44 @@
+association-set-interop
+Copyright (c) 2026 Hisoka contributors. Licensed MIT OR Apache-2.0 (see LICENSE).
+
+This repository builds on the following work. No source file is copied from any of them unless stated.
+
+1. Howl note format (hisoka-io/darkpool, https://github.com/hisoka-io/darkpool, Apache-2.0).
+   circuits/asf/src/howl.nr ports, at commit b17ae056530b723506a46d52517793712488f491, the Poseidon2 sponge of
+   packages/circuits/shared/src/sponge.nr, the Lean IMT of packages/circuits/shared/src/lib.nr, the note core and
+   leaf of packages/circuits/shared/src/note.nr, the rule hash and POLICY kind number of
+   packages/circuits/shared/src/rule.nr and three capacity tags of packages/circuits/shared/src/tags.nr, and its
+   tests carry the known-answer literals of those files. js/asf.mjs and js/parity.mjs reimplement the same
+   functions in JavaScript and carry the same literals. Licensed under the Apache License, Version 2.0
+   (LICENSE-APACHE).
+
+2. Privacy Pools by 0xbow (https://github.com/0xbow-io).
+   - privacy-pools-core (Apache-2.0) at df4bf730214bf9d0c717a9258f7a74861758c269 is fetched by
+     scripts/fetch-ppc.sh into vendor/ (never committed). The contract tests deploy its v1 Entrypoint unmodified.
+     circuits/asf/src/pp.nr follows the Lean IMT semantics of its circuits/merkleTree.circom (read only; that file
+     depends on GPL-3.0 circomlib and nothing from it is copied).
+   - privacy-pools-v2-monorepo at 61fac03acd1fc306164ddc234f7fac4147d04493: packages/mock-asp and
+     packages/core-sdk (MIT, Copyright (c) 2025-2026 0xbow) are fetched by scripts/fetch-mock-asp.sh into vendor/
+     and run unmodified by the anvil demo. contracts/src/LocalAspRegistry.sol is written for this repo with the
+     same two function signatures as the v2 ASPRegistry (BUSL-1.1, read only, nothing copied) so the mock ASP can
+     publish into it.
+
+3. noir-lang/poseidon v0.4.0 (Apache-2.0, https://github.com/noir-lang/poseidon), a Noir dependency fetched by
+   nargo: circomlib-compatible Poseidon over BN254.
+
+4. JavaScript dependencies installed by npm (not committed): @zk-kit/lean-imt 2.2.4 (MIT), poseidon-lite 0.3.0
+   (MIT), @zkpassport/poseidon2 0.6.2 (MIT), viem 2.22.14 (MIT). The full transitive list with each package's
+   licence is js/package-lock.json: 31 MIT, one BSD-3-Clause, one 0BSD.
+
+5. Solidity dependencies reached through the privacy-pools-core install for the tests (not committed):
+   forge-std and OpenZeppelin Contracts (MIT), @zk-kit/lean-imt.sol 2.0.0 (MIT, the vendor/lean-imt-sol link in
+   contracts/remappings.txt), and poseidon-solidity 0.0.5 (MIT, used by the v1 Entrypoint).
+
+6. The four Solidity verifiers are generated at build time by bb 5.3.0 (Aztec, barretenberg,
+   https://github.com/AztecProtocol/aztec-packages) from its templates into contracts/src/generated/ and are never
+   committed; each carries the "SPDX-License-Identifier: Apache-2.0, Copyright 2022 Aztec" header that bb writes.
+
+7. privacy-pools-migration-kit (https://github.com/hisoka-io/privacy-pools-migration-kit) at commit 6e1847a, a Privacy
+   Pools v1 to Howl-format migration lab by the same authors (Apache-2.0). circuits/asf/src/pp.nr follows the shape of
+   the kit's lean_imt_root gadget, and scripts/fetch-ppc.sh reuses the kit's fetch, checkout and .env refusal steps
+   from its own scripts/fetch-ppc.sh. Those two files stay under the Apache License, Version 2.0 (LICENSE-APACHE).
